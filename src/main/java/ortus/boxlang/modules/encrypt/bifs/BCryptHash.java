@@ -55,7 +55,8 @@ public class BCryptHash extends BIF {
 	 *
 	 * @argument.input The string to perform secure hashing upon.
 	 * 
-	 * @argument.iterations The number of iterations to use in the hashing algorithm. This is the bcrypt log2 cost factor and must be between 4 and 30. The default is 10.
+	 * @argument.iterations The number of iterations to use in the hashing algorithm. This is the bcrypt log2 cost factor and must be between 4 and 30.
+	 *                      The default is 10.
 	 *                      Note that a high number of iterations can take _days_ to complete
 	 */
 	public Object _invoke( IBoxContext context, ArgumentsScope arguments ) {
