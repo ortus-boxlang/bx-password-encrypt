@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Gradle dependency updates
+- `BCryptHash()` now accepts a cost factor from 4 to 30, matching the bundled jBCrypt library. It was limited to 5 to 10, which made it impossible to match existing cost 12 hashes. The default cost is still 10
+- GitHub Actions: replaced the deprecated `gradle/gradle-build-action` with `gradle/actions/setup-gradle` and moved the format check off the retired `ubuntu-20.04` runner and onto `spotlessCheck` only (the CommandBox step ran a `format:check` script that does not exist), updated `actions/checkout` and `actions/setup-java` to v5, and made the pull request workflow run once per PR (it also triggered on push) with cancel-in-progress concurrency
 
 ### Fixed
 
