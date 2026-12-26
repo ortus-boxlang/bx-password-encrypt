@@ -1,16 +1,18 @@
 name: Pull Requests
 
+# Pull requests only. A push trigger on feature branches made every PR run twice
+# (once for the push, once for the pull_request). development and main are covered
+# by the snapshot and release workflows.
 on:
-  push:
-    branches-ignore:
-      - "main"
-      - "master"
-      - "development"
-      - "releases/v*"
   pull_request:
     branches:
       - "releases/v*"
       - development
+
+# Cancel a running build when a newer commit is pushed to the same PR
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   tests:
