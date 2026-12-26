@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-26
+
 ### Changed
 
 - Gradle dependency updates
@@ -32,5 +34,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release of module
 
-[Unreleased]: https://github.com/ortus-boxlang/bx-password-encrypt/compare/v1.0.2...HEAD
-
+[unreleased]: https://github.com/ortus-boxlang/bx-password-encrypt/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/ortus-boxlang/bx-password-encrypt/compare/430908d70128161f8b636dc80582424e07dfeb74...v1.0.2
