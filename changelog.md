@@ -9,11 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [1.0.2] - 2025-04-29
-
 ### Changed
 
 - Gradle dependency updates
+- `BCryptHash()` now accepts a cost factor from 4 to 30, matching the bundled jBCrypt library. It was limited to 5 to 10, which made it impossible to match existing cost 12 hashes. The default cost is still 10
+- GitHub Actions: replaced the deprecated `gradle/gradle-build-action` with `gradle/actions/setup-gradle` and moved the format check off the retired `ubuntu-20.04` runner and onto `spotlessCheck` only (the CommandBox step ran a `format:check` script that does not exist), updated `actions/checkout` and `actions/setup-java` to v5, and made the pull request workflow run once per PR (it also triggered on push) with cancel-in-progress concurrency
 
 ### Fixed
 
@@ -34,4 +34,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 [Unreleased]: https://github.com/ortus-boxlang/bx-password-encrypt/compare/v1.0.2...HEAD
 
-[1.0.2]: https://github.com/ortus-boxlang/bx-password-encrypt/compare/baedafcf59b7435dc476c1616ff07c7ed1833aca...v1.0.2

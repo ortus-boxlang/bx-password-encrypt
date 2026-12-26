@@ -43,7 +43,7 @@ public class BCryptHash extends BIF {
 		super();
 		declaredArguments = new Argument[] {
 		    new Argument( true, "string", Key.input ),
-		    new Argument( false, "integer", EncryptKeys.iterations, Set.of( Validator.min( 5 ), Validator.max( 10 ) ) )
+		    new Argument( false, "integer", EncryptKeys.iterations, Set.of( Validator.min( 4 ), Validator.max( 30 ) ) )
 		};
 	}
 
@@ -55,7 +55,8 @@ public class BCryptHash extends BIF {
 	 *
 	 * @argument.input The string to perform secure hashing upon.
 	 * 
-	 * @argument.iterations The number of iterations to use in the hashing algorithm. Must be a multiple of 2 and between 2 and 30.
+	 * @argument.iterations The number of iterations to use in the hashing algorithm. This is the bcrypt log2 cost factor and must be between 4 and 30.
+	 *                      The default is 10.
 	 *                      Note that a high number of iterations can take _days_ to complete
 	 */
 	public Object _invoke( IBoxContext context, ArgumentsScope arguments ) {

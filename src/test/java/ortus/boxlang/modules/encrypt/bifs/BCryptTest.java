@@ -18,6 +18,7 @@
  */
 package ortus.boxlang.modules.encrypt.bifs;
 
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.AfterAll;
@@ -32,6 +33,7 @@ import ortus.boxlang.runtime.context.ScriptingRequestBoxContext;
 import ortus.boxlang.runtime.scopes.IScope;
 import ortus.boxlang.runtime.scopes.Key;
 import ortus.boxlang.runtime.scopes.VariablesScope;
+import ortus.boxlang.runtime.types.exceptions.BoxRuntimeException;
 
 public class BCryptTest {
 
@@ -76,6 +78,51 @@ public class BCryptTest {
 		    context );
 		assertTrue( variables.getAsBoolean( result ) );
 
+	}
+
+	@DisplayName( "It supports cost factors above 10" )
+	@Test
+	public void testBcryptHigherCost() {
+		instance.executeSource(
+		    """
+		    pw="blah";
+		    hash = BCryptHash( pw, 12 );
+		    result = BCryptVerify( pw, hash ) && hash.startsWith( "$2a$12$" );
+		    """,
+		    context );
+		assertTrue( variables.getAsBoolean( result ) );
+	}
+
+	@DisplayName( "It accepts the lowest cost factor" )
+	@Test
+	public void testBcryptLowestCost() {
+		instance.executeSource(
+		    """
+		    pw="blah";
+		    hash = BCryptHash( pw, 4 );
+		    result = BCryptVerify( pw, hash );
+		    """,
+		    context );
+		assertTrue( variables.getAsBoolean( result ) );
+	}
+
+	@DisplayName( "It rejects cost factors outside of 4 to 30" )
+	@Test
+	public void testBcryptCostOutOfRange() {
+		assertThrows( BoxRuntimeException.class, () -> instance.executeSource( "BCryptHash( 'blah', 3 )", context ) );
+		assertThrows( BoxRuntimeException.class, () -> instance.executeSource( "BCryptHash( 'blah', 31 )", context ) );
+	}
+
+	@DisplayName( "It verifies hashes made with another cost factor" )
+	@Test
+	public void testBcryptVerifyOtherCost() {
+		instance.executeSource(
+		    """
+		    pw="blah";
+		    result = BCryptVerify( pw, BCryptHash( pw, 6 ) ) && BCryptVerify( pw, BCryptHash( pw, 11 ) ) && !BCryptVerify( "nope", BCryptHash( pw, 6 ) );
+		    """,
+		    context );
+		assertTrue( variables.getAsBoolean( result ) );
 	}
 
 }
